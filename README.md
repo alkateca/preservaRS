@@ -6,6 +6,8 @@ Aplicativo móvel colaborativo para **Android (Java 11)** voltado ao mapeamento 
 
 ## 📋 Índice de Entregáveis (Verificação e Validação)
 
+> 📖 **Leitura Recomendada:** Confira o documento [**Explicação da Arquitetura de Testes, Cobertura e Tecnologias Android (`docs/explicacao-testes-e-tecnologias.md`)**](./docs/explicacao-testes-e-tecnologias.md) para entender detalhadamente como cada nível de teste foi aplicado, as justificativas tecnológicas para o Android e as métricas de cobertura alcançadas.
+
 | Entregável | Documento / Código Principal | Relatórios e Evidências de Execução |
 | :--- | :--- | :--- |
 | **1. Plano de Teste** | [`plano-de-teste.md`](./plano-de-teste.md) | Escopo, estratégia, critérios de entrada/saída, riscos, cronograma e ferramentas |

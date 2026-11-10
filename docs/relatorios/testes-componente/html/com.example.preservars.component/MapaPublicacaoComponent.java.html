@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MapaPublicacaoComponent.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.preservars.component</a> &gt; <span class="el_source">MapaPublicacaoComponent.java</span></div><h1>MapaPublicacaoComponent.java</h1><pre class="source lang-java linenums">package com.example.preservars.component;
+
+import com.example.preservars.domain.GamificacaoService;
+import com.example.preservars.domain.ImagemUtils;
+import com.example.preservars.domain.PublicacaoService;
+import com.example.preservars.repository.InMemoryPublicacaoRepository;
+import com.example.preservars.repository.InMemoryUsuarioRepository;
+import com.example.preservars.repository.InMemoryUsuarioRepository.RegistroUsuario;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Componente que integra {@link PublicacaoService}, {@link ImagemUtils}, {@link GamificacaoService},
+ * {@link InMemoryPublicacaoRepository} e {@link InMemoryUsuarioRepository} para gerenciar o ciclo de
+ * vida completo de publicações georreferenciadas no mapa, visualização de detalhes, reações e denúncias.
+ */
+public class MapaPublicacaoComponent {
+
+    public static final String SNIPPET_PADRAO_PINO = &quot;Toque aqui para ver os detalhes&quot;;
+
+    public static class PinoMapaDto {
+        private final String documentId;
+        private final double latitude;
+        private final double longitude;
+        private final String titulo;
+        private final String snippet;
+
+        public PinoMapaDto(
+                String documentId,
+                double latitude,
+                double longitude,
+                String titulo,
+                String snippet
+<span class="fc" id="L36">        ) {</span>
+<span class="fc" id="L37">            this.documentId = documentId;</span>
+<span class="fc" id="L38">            this.latitude = latitude;</span>
+<span class="fc" id="L39">            this.longitude = longitude;</span>
+<span class="fc" id="L40">            this.titulo = titulo;</span>
+<span class="fc" id="L41">            this.snippet = snippet;</span>
+<span class="fc" id="L42">        }</span>
+
+        public String getDocumentId() {
+<span class="fc" id="L45">            return documentId;</span>
+        }
+
+        public double getLatitude() {
+<span class="fc" id="L49">            return latitude;</span>
+        }
+
+        public double getLongitude() {
+<span class="fc" id="L53">            return longitude;</span>
+        }
+
+        public String getTitulo() {
+<span class="fc" id="L57">            return titulo;</span>
+        }
+
+        public String getSnippet() {
+<span class="fc" id="L61">            return snippet;</span>
+        }
+    }
+
+    public static class DetalhePublicacaoDto {
+        private final String documentId;
+        private final String nomeFormatado;
+        private final String usosFormatado;
+        private final String textoBotaoReagir;
+        private final String fotoBase64;
+        private final String statusAnalise;
+        private final int pontosMissaoSocialConcedidos;
+
+        public DetalhePublicacaoDto(
+                String documentId,
+                String nomeFormatado,
+                String usosFormatado,
+                String textoBotaoReagir,
+                String fotoBase64,
+                String statusAnalise,
+                int pontosMissaoSocialConcedidos
+<span class="fc" id="L82">        ) {</span>
+<span class="fc" id="L83">            this.documentId = documentId;</span>
+<span class="fc" id="L84">            this.nomeFormatado = nomeFormatado;</span>
+<span class="fc" id="L85">            this.usosFormatado = usosFormatado;</span>
+<span class="fc" id="L86">            this.textoBotaoReagir = textoBotaoReagir;</span>
+<span class="fc" id="L87">            this.fotoBase64 = fotoBase64;</span>
+<span class="fc" id="L88">            this.statusAnalise = statusAnalise;</span>
+<span class="fc" id="L89">            this.pontosMissaoSocialConcedidos = pontosMissaoSocialConcedidos;</span>
+<span class="fc" id="L90">        }</span>
+
+        public String getDocumentId() {
+<span class="fc" id="L93">            return documentId;</span>
+        }
+
+        public String getNomeFormatado() {
+<span class="fc" id="L97">            return nomeFormatado;</span>
+        }
+
+        public String getUsosFormatado() {
+<span class="fc" id="L101">            return usosFormatado;</span>
+        }
+
+        public String getTextoBotaoReagir() {
+<span class="fc" id="L105">            return textoBotaoReagir;</span>
+        }
+
+        public String getFotoBase64() {
+<span class="fc" id="L109">            return fotoBase64;</span>
+        }
+
+        public String getStatusAnalise() {
+<span class="fc" id="L113">            return statusAnalise;</span>
+        }
+
+        public int getPontosMissaoSocialConcedidos() {
+<span class="fc" id="L117">            return pontosMissaoSocialConcedidos;</span>
+        }
+    }
+
+    private final InMemoryPublicacaoRepository publicacaoRepository;
+    private final InMemoryUsuarioRepository usuarioRepository;
+    private final PublicacaoService publicacaoService;
+    private final GamificacaoService gamificacaoService;
+
+    public MapaPublicacaoComponent(
+            InMemoryPublicacaoRepository publicacaoRepository,
+            InMemoryUsuarioRepository usuarioRepository,
+            PublicacaoService publicacaoService,
+            GamificacaoService gamificacaoService
+<span class="fc" id="L131">    ) {</span>
+<span class="fc" id="L132">        this.publicacaoRepository = publicacaoRepository;</span>
+<span class="fc" id="L133">        this.usuarioRepository = usuarioRepository;</span>
+<span class="fc" id="L134">        this.publicacaoService = publicacaoService;</span>
+<span class="fc" id="L135">        this.gamificacaoService = gamificacaoService;</span>
+<span class="fc" id="L136">    }</span>
+
+    /**
+     * Valida os dados, calcula o redimensionamento proporcional da foto, salva a publicação
+     * no repositório e concede os pontos da Missão Diária ao autor caso disponível.
+     */
+    public String criarPublicacaoComImagem(
+            String nomePlanta,
+            String usos,
+            String fotoBase64,
+            int larguraImagem,
+            int alturaImagem,
+            double latitude,
+            double longitude,
+            String autorId,
+            long timestamp
+    ) {
+<span class="pc bpc" id="L153" title="1 of 4 branches missed.">        boolean possuiImagem = fotoBase64 != null &amp;&amp; !fotoBase64.trim().isEmpty();</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">        if (!PublicacaoService.isFormularioValido(possuiImagem, nomePlanta)) {</span>
+<span class="fc" id="L155">            throw new IllegalArgumentException(&quot;Selecione uma foto e preencha o nome&quot;);</span>
+        }
+
+<span class="fc" id="L158">        int[] dimensoes = ImagemUtils.calcularDimensoesProporcionais(</span>
+                larguraImagem, alturaImagem, ImagemUtils.TAMANHO_MAXIMO_PADRAO
+        );
+
+<span class="fc" id="L162">        Map&lt;String, Object&gt; payload = publicacaoService.registrarNovaPublicacao(</span>
+                nomePlanta, usos, fotoBase64, latitude, longitude, autorId, timestamp
+        );
+<span class="fc" id="L165">        String documentId = publicacaoRepository.getUltimoIdGerado();</span>
+
+        // Verifica e concede a Missão Diária (+50 pts) ao publicar caso o autor esteja elegível
+<span class="pc bpc" id="L168" title="3 of 6 branches missed.">        if (autorId != null &amp;&amp; !autorId.trim().isEmpty() &amp;&amp; usuarioRepository != null) {</span>
+<span class="fc" id="L169">            RegistroUsuario autor = usuarioRepository.buscarPorId(autorId);</span>
+<span class="pc bpc" id="L170" title="1 of 2 branches missed.">            long ultimaDiaria = autor != null ? autor.getUltimaDiaria() : 0L;</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">            if (GamificacaoService.isCooldownConcluido(timestamp, ultimaDiaria)) {</span>
+<span class="fc" id="L172">                usuarioRepository.concederPontosMissaoDiaria(</span>
+                        autorId, GamificacaoService.PONTOS_MISSAO_DIARIA, timestamp
+                );
+            }
+        }
+
+        // Registra metadados de dimensão validada
+<span class="pc bpc" id="L179" title="2 of 4 branches missed.">        if (payload != null &amp;&amp; dimensoes.length == 2) {</span>
+<span class="fc" id="L180">            return documentId;</span>
+        }
+<span class="nc" id="L182">        return documentId;</span>
+    }
+
+    /**
+     * Carrega todos os pinos válidos para exibição no mapa (HomeActivity.carregarPublicacoesNoMapa).
+     */
+    public List&lt;PinoMapaDto&gt; carregarPinosDoMapa() {
+<span class="fc" id="L189">        List&lt;Map&lt;String, Object&gt;&gt; documentos = publicacaoRepository.listarTodas();</span>
+<span class="fc" id="L190">        List&lt;PinoMapaDto&gt; pinos = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L192" title="All 2 branches covered.">        for (Map&lt;String, Object&gt; doc : documentos) {</span>
+<span class="pc bpc" id="L193" title="2 of 4 branches missed.">            if (doc.containsKey(&quot;latitude&quot;) &amp;&amp; doc.containsKey(&quot;longitude&quot;)) {</span>
+<span class="fc" id="L194">                double lat = ((Number) doc.get(&quot;latitude&quot;)).doubleValue();</span>
+<span class="fc" id="L195">                double lng = ((Number) doc.get(&quot;longitude&quot;)).doubleValue();</span>
+<span class="fc" id="L196">                String id = (String) doc.get(&quot;documentId&quot;);</span>
+<span class="fc" id="L197">                String nome = (String) doc.get(&quot;nomePlanta&quot;);</span>
+
+<span class="fc" id="L199">                pinos.add(new PinoMapaDto(</span>
+                        id,
+                        lat,
+                        lng,
+<span class="fc" id="L203">                        PublicacaoService.formatarNomePlanta(nome),</span>
+                        SNIPPET_PADRAO_PINO
+                ));
+            }
+<span class="fc" id="L207">        }</span>
+<span class="fc" id="L208">        return pinos;</span>
+    }
+
+    /**
+     * Abre os detalhes de uma publicação (DetalhePublicacaoActivity) e executa
+     * automaticamente a verificação da Missão Social para o usuário leitor.
+     */
+    public DetalhePublicacaoDto abrirDetalhesPublicacao(
+            String documentId,
+            String leitorUserId,
+            long currentTimeMs
+    ) {
+<span class="fc" id="L220">        Map&lt;String, Object&gt; doc = publicacaoRepository.buscarPorId(documentId);</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">        if (doc == null) {</span>
+<span class="fc" id="L222">            throw new IllegalArgumentException(&quot;Erro: Publicação não encontrada&quot;);</span>
+        }
+
+<span class="fc" id="L225">        String nome = (String) doc.get(&quot;nomePlanta&quot;);</span>
+<span class="fc" id="L226">        String usos = (String) doc.get(&quot;usos&quot;);</span>
+<span class="fc" id="L227">        String fotoBase64 = (String) doc.get(&quot;fotoBase64&quot;);</span>
+<span class="fc" id="L228">        String donoDoPostId = (String) doc.get(&quot;userId&quot;);</span>
+<span class="fc" id="L229">        String statusAnalise = (String) doc.get(&quot;status_analise&quot;);</span>
+<span class="fc" id="L230">        Long reacoes = (Long) doc.get(&quot;reacoes&quot;);</span>
+
+<span class="fc" id="L232">        int pontosGanhos = 0;</span>
+<span class="pc bpc" id="L233" title="3 of 6 branches missed.">        if (leitorUserId != null &amp;&amp; usuarioRepository != null &amp;&amp; usuarioRepository.existeUsuario(leitorUserId)) {</span>
+<span class="fc" id="L234">            RegistroUsuario leitor = usuarioRepository.buscarPorId(leitorUserId);</span>
+<span class="fc" id="L235">            pontosGanhos = gamificacaoService.processarMissaoSocial(</span>
+<span class="fc" id="L236">                    donoDoPostId, leitorUserId, currentTimeMs, leitor.getUltimaEspecial()</span>
+            );
+        }
+
+<span class="fc" id="L240">        return new DetalhePublicacaoDto(</span>
+                documentId,
+<span class="fc" id="L242">                PublicacaoService.formatarNomePlanta(nome),</span>
+<span class="fc" id="L243">                PublicacaoService.formatarUsosPlanta(usos),</span>
+<span class="fc" id="L244">                PublicacaoService.formatarTextoReacoes(reacoes),</span>
+                fotoBase64,
+                statusAnalise,
+                pontosGanhos
+        );
+    }
+
+    /**
+     * Incrementa a reação &quot;Útil&quot; na publicação e retorna o novo texto formatado do botão.
+     */
+    public String reagirComoUtil(String documentId) {
+<span class="fc" id="L255">        publicacaoService.registrarReacaoUtil(documentId);</span>
+<span class="fc" id="L256">        Map&lt;String, Object&gt; docAtualizado = publicacaoRepository.buscarPorId(documentId);</span>
+<span class="pc bpc" id="L257" title="1 of 2 branches missed.">        Long reacoes = docAtualizado != null ? (Long) docAtualizado.get(&quot;reacoes&quot;) : 0L;</span>
+<span class="fc" id="L258">        return PublicacaoService.formatarTextoReacoes(reacoes);</span>
+    }
+
+    /**
+     * Envia uma denúncia para a publicação, alterando seu status para &quot;em_revisao&quot;.
+     */
+    public void denunciarPublicacao(String documentId) {
+<span class="fc" id="L265">        publicacaoService.denunciarPublicacao(documentId);</span>
+<span class="fc" id="L266">    }</span>
+
+    /**
+     * Carrega o histórico formatado de publicações de um usuário específico (ProfileActivity).
+     */
+    public List&lt;String&gt; carregarHistoricoDoUsuario(String userId) {
+<span class="fc" id="L272">        List&lt;Map&lt;String, Object&gt;&gt; docs = publicacaoRepository.buscarPorUsuario(userId);</span>
+<span class="fc" id="L273">        List&lt;String&gt; historico = new ArrayList&lt;&gt;(docs.size());</span>
+<span class="fc bfc" id="L274" title="All 2 branches covered.">        for (Map&lt;String, Object&gt; doc : docs) {</span>
+<span class="fc" id="L275">            String nome = (String) doc.get(&quot;nomePlanta&quot;);</span>
+<span class="fc" id="L276">            String usos = (String) doc.get(&quot;usos&quot;);</span>
+<span class="fc" id="L277">            historico.add(PublicacaoService.formatarItemHistorico(nome, usos));</span>
+<span class="fc" id="L278">        }</span>
+<span class="fc" id="L279">        return historico;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

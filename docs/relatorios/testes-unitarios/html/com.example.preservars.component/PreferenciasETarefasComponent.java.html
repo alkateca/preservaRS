@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PreferenciasETarefasComponent.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.preservars.component</a> &gt; <span class="el_source">PreferenciasETarefasComponent.java</span></div><h1>PreferenciasETarefasComponent.java</h1><pre class="source lang-java linenums">package com.example.preservars.component;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Componente responsável por gerenciar as preferências locais do aplicativo
+ * (como o Card de Boas-Vindas na HomeActivity) e a especificação do agendamento
+ * periódico de notificações de missões (MissaoWorker / WorkManager).
+ */
+<span class="fc" id="L11">public class PreferenciasETarefasComponent {</span>
+
+    public static final String PREFS_NAME = &quot;PreservaRS_Prefs&quot;;
+    public static final String KEY_PRIMEIRA_VEZ_HOME = &quot;primeira_vez_home&quot;;
+
+    public static final String WORK_UNIQUE_NAME = &quot;LembreteMissao24h&quot;;
+    public static final long WORK_INTERVAL_HOURS = 24L;
+    public static final String WORK_POLICY = &quot;KEEP&quot;;
+
+    public static final String NOTIFICATION_CHANNEL_ID = &quot;canal_missoes_preservars&quot;;
+    public static final String NOTIFICATION_CHANNEL_NAME = &quot;Lembretes de Missões&quot;;
+    public static final String NOTIFICATION_TITLE = &quot;Sua Missão Especial o aguarda! 🌿&quot;;
+    public static final String NOTIFICATION_TEXT =
+            &quot;Faça uma nova publicação agora e ganhe pontos em dobro para subir no Ranking.&quot;;
+
+    public static class NotificacaoMissaoDto {
+        private final int notificationId;
+        private final String channelId;
+        private final String channelName;
+        private final String titulo;
+        private final String mensagem;
+        private final boolean autoCancel;
+
+        public NotificacaoMissaoDto(
+                int notificationId,
+                String channelId,
+                String channelName,
+                String titulo,
+                String mensagem,
+                boolean autoCancel
+<span class="fc" id="L41">        ) {</span>
+<span class="fc" id="L42">            this.notificationId = notificationId;</span>
+<span class="fc" id="L43">            this.channelId = channelId;</span>
+<span class="fc" id="L44">            this.channelName = channelName;</span>
+<span class="fc" id="L45">            this.titulo = titulo;</span>
+<span class="fc" id="L46">            this.mensagem = mensagem;</span>
+<span class="fc" id="L47">            this.autoCancel = autoCancel;</span>
+<span class="fc" id="L48">        }</span>
+
+        public int getNotificationId() {
+<span class="fc" id="L51">            return notificationId;</span>
+        }
+
+        public String getChannelId() {
+<span class="fc" id="L55">            return channelId;</span>
+        }
+
+        public String getChannelName() {
+<span class="fc" id="L59">            return channelName;</span>
+        }
+
+        public String getTitulo() {
+<span class="fc" id="L63">            return titulo;</span>
+        }
+
+        public String getMensagem() {
+<span class="fc" id="L67">            return mensagem;</span>
+        }
+
+        public boolean isAutoCancel() {
+<span class="fc" id="L71">            return autoCancel;</span>
+        }
+    }
+
+<span class="fc" id="L75">    private final Map&lt;String, Boolean&gt; preferencias = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L76">    private boolean trabalhoPeriodicoAgendado = false;</span>
+<span class="fc" id="L77">    private int totalExecucoesAgendamento = 0;</span>
+
+    /**
+     * Verifica se o Card de Boas-Vindas deve ser exibido na HomeActivity.
+     * Por padrão, retorna true na primeira abertura do aplicativo.
+     */
+    public boolean deveExibirCardBoasVindas() {
+<span class="fc" id="L84">        return preferencias.getOrDefault(KEY_PRIMEIRA_VEZ_HOME, true);</span>
+    }
+
+    /**
+     * Fecha o Card de Boas-Vindas e persiste que o usuário já visualizou a mensagem.
+     */
+    public void confirmarFechamentoBoasVindas() {
+<span class="fc" id="L91">        preferencias.put(KEY_PRIMEIRA_VEZ_HOME, false);</span>
+<span class="fc" id="L92">    }</span>
+
+    /**
+     * Simula o agendamento único periódico do WorkManager com política KEEP (ProfileActivity).
+     * Se já estiver agendado, mantém o agendamento existente sem duplicar.
+     */
+    public boolean agendarLembreteMissao24h() {
+<span class="fc" id="L99">        totalExecucoesAgendamento++;</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">        if (!trabalhoPeriodicoAgendado) {</span>
+<span class="fc" id="L101">            trabalhoPeriodicoAgendado = true;</span>
+<span class="fc" id="L102">            return true; // Novo agendamento criado</span>
+        }
+<span class="fc" id="L104">        return false; // Mantido pela política KEEP</span>
+    }
+
+    public boolean isTrabalhoPeriodicoAgendado() {
+<span class="fc" id="L108">        return trabalhoPeriodicoAgendado;</span>
+    }
+
+    public int getTotalExecucoesAgendamento() {
+<span class="fc" id="L112">        return totalExecucoesAgendamento;</span>
+    }
+
+    /**
+     * Executa o trabalho do MissaoWorker e constrói a notificação de lembrete.
+     */
+    public NotificacaoMissaoDto executarMissaoWorker() {
+<span class="fc" id="L119">        return new NotificacaoMissaoDto(</span>
+                1,
+                NOTIFICATION_CHANNEL_ID,
+                NOTIFICATION_CHANNEL_NAME,
+                NOTIFICATION_TITLE,
+                NOTIFICATION_TEXT,
+                true
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

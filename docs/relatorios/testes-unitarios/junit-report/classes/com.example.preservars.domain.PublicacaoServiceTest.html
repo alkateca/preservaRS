@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - Testes Unitários - PublicacaoService (JUnit 5 + Mockito)</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>Testes Unitários - PublicacaoService (JUnit 5 + Mockito)</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/com.example.preservars.domain.html">com.example.preservars.domain</a> &gt; PublicacaoServiceTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">16</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">0.053s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a href="#">Tests</a>
+</li>
+</ul>
+<div class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Method name</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">Deve permitir construir publicação mesmo com usos nulos e sem userId quando anônimo</td>
+<td class="success">deveConstruirPayloadComCamposOpcionaisAusentes()</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Deve registrar denúncia alterando status_analise para 'em_revisao' via Mockito</td>
+<td class="success">deveDenunciarPublicacao()</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Deve formatar corretamente textos de exibição de detalhes e histórico</td>
+<td class="success">deveFormatarTextosDeDetalhesEHistorico()</td>
+<td class="success">0.002s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Deve construir payload e salvar publicação no repositório com status pendente</td>
+<td class="success">deveRegistrarNovaPublicacaoComMockito()</td>
+<td class="success">0.003s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Deve registrar reação 'Útil' no repositório via Mockito</td>
+<td class="success">deveRegistrarReacaoUtil()</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Deve rejeitar coordenadas NaN</td>
+<td class="success">deveRejeitarCoordenadasNaN()</td>
+<td class="success">0.033s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Deve lançar exceção ao construir publicação com nome, foto ou coordenadas inválidas</td>
+<td class="success">deveRejeitarPayloadInvalido()</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">[1] -30.0346, -51.2177, true</td>
+<td class="success">deveValidarCoordenadasGeograficas(double, double, boolean)[1]</td>
+<td class="success">0.005s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">[2] -90.0, -180.0, true</td>
+<td class="success">deveValidarCoordenadasGeograficas(double, double, boolean)[2]</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">[3] 90.0, 180.0, true</td>
+<td class="success">deveValidarCoordenadasGeograficas(double, double, boolean)[3]</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">[4] 0.0, 0.0, true</td>
+<td class="success">deveValidarCoordenadasGeograficas(double, double, boolean)[4]</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">[5] -90.001, -51.0, false</td>
+<td class="success">deveValidarCoordenadasGeograficas(double, double, boolean)[5]</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">[6] 90.001, -51.0, false</td>
+<td class="success">deveValidarCoordenadasGeograficas(double, double, boolean)[6]</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">[7] -30.0, -180.001, false</td>
+<td class="success">deveValidarCoordenadasGeograficas(double, double, boolean)[7]</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">[8] -30.0, 180.001, false</td>
+<td class="success">deveValidarCoordenadasGeograficas(double, double, boolean)[8]</td>
+<td class="success">0s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Deve validar formulário de nova publicação exigindo imagem e nome preenchido</td>
+<td class="success">deveValidarFormularioDeNovaPublicacao()</td>
+<td class="success">0s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="https://www.gradle.org">Gradle 9.1.0</a> at 10 de nov. de 2026 13:34:18</p>
+</div>
+</div>
+</body>
+</html>

@@ -139,27 +139,19 @@ public class ProfileActivity extends AppCompatActivity {
                         calcularRankingGlobal(pontos);
 
                         // ===== Missão Diária (24h = 86400000 ms) =====
-                        if (currentTime - ultimaDiaria > 86400000) {
-                            txtMissaoDiaria.setText("Missão Diária: DISPONÍVEL (+50 Pts)");
+                        txtMissaoDiaria.setText(com.example.preservars.domain.GamificacaoService.formatarStatusMissaoDiaria(currentTime, ultimaDiaria));
+                        if (com.example.preservars.domain.GamificacaoService.isCooldownConcluido(currentTime, ultimaDiaria)) {
                             txtMissaoDiaria.setTextColor(android.graphics.Color.parseColor("#34A853")); // Verde (Liberado)
                         } else {
-                            long horasRestantes = 24 - ((currentTime - ultimaDiaria) / 3600000);
-                            if(horasRestantes <= 0) horasRestantes = 1; // Evita mostrar 0 horas
-
-                            txtMissaoDiaria.setText("Missão Diária: Concluída! Retorna em " + horasRestantes + "h");
                             txtMissaoDiaria.setTextColor(android.graphics.Color.GRAY); // Cinza (Indisponível)
                         }
 
                         // ===== Missão de Interação (Antiga Especial) - (24h = 86400000 ms) =====
                         // Vamos continuar usando a variável 'ultimaEspecial' do banco para não quebrar o que já existe
-                        if (currentTime - ultimaEspecial > 86400000) {
-                            txtMissaoEspecial.setText("Missão Social: Ver outro post (+50 Pts)");
+                        txtMissaoEspecial.setText(com.example.preservars.domain.GamificacaoService.formatarStatusMissaoSocial(currentTime, ultimaEspecial));
+                        if (com.example.preservars.domain.GamificacaoService.isCooldownConcluido(currentTime, ultimaEspecial)) {
                             txtMissaoEspecial.setTextColor(android.graphics.Color.parseColor("#F29900")); // Laranja (Liberado)
                         } else {
-                            long horasRestantes = 24 - ((currentTime - ultimaEspecial) / 3600000);
-                            if(horasRestantes <= 0) horasRestantes = 1;
-
-                            txtMissaoEspecial.setText("Missão Social: Concluída! Retorna em " + horasRestantes + "h");
                             txtMissaoEspecial.setTextColor(android.graphics.Color.GRAY); // Cinza (Indisponível)
                         }
                     });

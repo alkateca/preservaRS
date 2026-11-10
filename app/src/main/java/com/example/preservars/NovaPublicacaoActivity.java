@@ -194,19 +194,10 @@ public class NovaPublicacaoActivity extends AppCompatActivity {
 
     // Evita que a foto fique "esmagada" ou achatada
     private Bitmap redimensionarProporcionalmente(Bitmap imagem, int tamanhoMaximo) {
-        int largura = imagem.getWidth();
-        int altura = imagem.getHeight();
-
-        float proporcao = (float) largura / (float) altura;
-        if (proporcao > 1) { // Imagem na horizontal
-            largura = tamanhoMaximo;
-            altura = (int) (largura / proporcao);
-        } else { // Imagem na vertical ou quadrada
-            altura = tamanhoMaximo;
-            largura = (int) (altura * proporcao);
-        }
-
-        return Bitmap.createScaledBitmap(imagem, largura, altura, true);
+        int[] dimensoes = com.example.preservars.domain.ImagemUtils.calcularDimensoesProporcionais(
+                imagem.getWidth(), imagem.getHeight(), tamanhoMaximo
+        );
+        return Bitmap.createScaledBitmap(imagem, dimensoes[0], dimensoes[1], true);
     }
 
     // Converte a imagem em texto Base64

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PublicacaoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.preservars.domain</a> &gt; <span class="el_source">PublicacaoService.java</span></div><h1>PublicacaoService.java</h1><pre class="source lang-java linenums">package com.example.preservars.domain;
+
+import com.example.preservars.repository.PublicacaoRepository;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Serviço de domínio responsável pelas regras de validação, criação, formatação
+ * e moderação de publicações de plantas no PreservaRS.
+ */
+public class PublicacaoService {
+
+    public static final String STATUS_PENDENTE = &quot;pendente&quot;;
+    public static final String STATUS_EM_REVISAO = &quot;em_revisao&quot;;
+    public static final String NOME_PADRAO = &quot;Planta sem nome&quot;;
+    public static final String USOS_PADRAO = &quot;Sem informações.&quot;;
+
+    private final PublicacaoRepository publicacaoRepository;
+
+    public PublicacaoService() {
+<span class="fc" id="L22">        this(null);</span>
+<span class="fc" id="L23">    }</span>
+
+<span class="fc" id="L25">    public PublicacaoService(PublicacaoRepository publicacaoRepository) {</span>
+<span class="fc" id="L26">        this.publicacaoRepository = publicacaoRepository;</span>
+<span class="fc" id="L27">    }</span>
+
+    /**
+     * Verifica se os dados essenciais de uma nova publicação são válidos.
+     */
+    public static boolean isFormularioValido(boolean possuiImagem, String nomePlanta) {
+<span class="fc bfc" id="L33" title="All 6 branches covered.">        return possuiImagem &amp;&amp; nomePlanta != null &amp;&amp; !nomePlanta.trim().isEmpty();</span>
+    }
+
+    /**
+     * Verifica se um par de coordenadas geográficas (latitude e longitude) está dentro
+     * dos limites geográficos válidos da Terra.
+     */
+    public static boolean isCoordenadaValida(double latitude, double longitude) {
+<span class="fc bfc" id="L41" title="All 4 branches covered.">        if (Double.isNaN(latitude) || Double.isNaN(longitude)) {</span>
+<span class="fc" id="L42">            return false;</span>
+        }
+<span class="fc bfc" id="L44" title="All 8 branches covered.">        return latitude &gt;= -90.0 &amp;&amp; latitude &lt;= 90.0 &amp;&amp; longitude &gt;= -180.0 &amp;&amp; longitude &lt;= 180.0;</span>
+    }
+
+    /**
+     * Constrói o mapa de atributos de uma nova publicação para persistência no Firestore.
+     */
+    public static Map&lt;String, Object&gt; construirPayloadPublicacao(
+            String nomePlanta,
+            String usos,
+            String fotoBase64,
+            double latitude,
+            double longitude,
+            String userId,
+            long timestamp
+    ) {
+<span class="pc bpc" id="L59" title="1 of 4 branches missed.">        if (nomePlanta == null || nomePlanta.trim().isEmpty()) {</span>
+<span class="fc" id="L60">            throw new IllegalArgumentException(&quot;O nome da planta é obrigatório&quot;);</span>
+        }
+<span class="pc bpc" id="L62" title="1 of 4 branches missed.">        if (fotoBase64 == null || fotoBase64.trim().isEmpty()) {</span>
+<span class="fc" id="L63">            throw new IllegalArgumentException(&quot;A foto em Base64 é obrigatória&quot;);</span>
+        }
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        if (!isCoordenadaValida(latitude, longitude)) {</span>
+<span class="fc" id="L66">            throw new IllegalArgumentException(&quot;Coordenadas geográficas inválidas&quot;);</span>
+        }
+
+<span class="fc" id="L69">        Map&lt;String, Object&gt; publicacao = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L70">        publicacao.put(&quot;nomePlanta&quot;, nomePlanta.trim());</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        publicacao.put(&quot;usos&quot;, usos != null ? usos.trim() : &quot;&quot;);</span>
+<span class="fc" id="L72">        publicacao.put(&quot;fotoBase64&quot;, fotoBase64);</span>
+<span class="fc" id="L73">        publicacao.put(&quot;latitude&quot;, latitude);</span>
+<span class="fc" id="L74">        publicacao.put(&quot;longitude&quot;, longitude);</span>
+<span class="fc" id="L75">        publicacao.put(&quot;status_analise&quot;, STATUS_PENDENTE);</span>
+<span class="pc bpc" id="L76" title="1 of 4 branches missed.">        if (userId != null &amp;&amp; !userId.trim().isEmpty()) {</span>
+<span class="fc" id="L77">            publicacao.put(&quot;userId&quot;, userId);</span>
+        }
+<span class="fc" id="L79">        publicacao.put(&quot;timestamp&quot;, timestamp);</span>
+<span class="fc" id="L80">        return publicacao;</span>
+    }
+
+    /**
+     * Registra uma nova publicação utilizando o repositório configurado.
+     */
+    public Map&lt;String, Object&gt; registrarNovaPublicacao(
+            String nomePlanta,
+            String usos,
+            String fotoBase64,
+            double latitude,
+            double longitude,
+            String userId,
+            long timestamp
+    ) {
+<span class="fc" id="L95">        Map&lt;String, Object&gt; payload = construirPayloadPublicacao(</span>
+                nomePlanta, usos, fotoBase64, latitude, longitude, userId, timestamp
+        );
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        if (publicacaoRepository != null) {</span>
+<span class="fc" id="L99">            publicacaoRepository.salvarPublicacao(payload);</span>
+        }
+<span class="fc" id="L101">        return payload;</span>
+    }
+
+    /**
+     * Registra uma reação &quot;Útil&quot; em uma publicação existente.
+     */
+    public void registrarReacaoUtil(String documentId) {
+<span class="fc bfc" id="L108" title="All 4 branches covered.">        if (documentId == null || documentId.trim().isEmpty()) {</span>
+<span class="fc" id="L109">            throw new IllegalArgumentException(&quot;ID do documento não pode ser nulo ou vazio&quot;);</span>
+        }
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">        if (publicacaoRepository != null) {</span>
+<span class="fc" id="L112">            publicacaoRepository.incrementarReacao(documentId);</span>
+        }
+<span class="fc" id="L114">    }</span>
+
+    /**
+     * Registra uma denúncia em uma publicação, alterando seu status para revisão.
+     */
+    public void denunciarPublicacao(String documentId) {
+<span class="fc bfc" id="L120" title="All 4 branches covered.">        if (documentId == null || documentId.trim().isEmpty()) {</span>
+<span class="fc" id="L121">            throw new IllegalArgumentException(&quot;ID do documento não pode ser nulo ou vazio&quot;);</span>
+        }
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">        if (publicacaoRepository != null) {</span>
+<span class="fc" id="L124">            publicacaoRepository.atualizarStatusAnalise(documentId, STATUS_EM_REVISAO);</span>
+        }
+<span class="fc" id="L126">    }</span>
+
+    /**
+     * Formata o nome da planta para exibição na tela de detalhes.
+     */
+    public static String formatarNomePlanta(String nome) {
+<span class="fc bfc" id="L132" title="All 4 branches covered.">        return (nome != null &amp;&amp; !nome.trim().isEmpty()) ? nome : NOME_PADRAO;</span>
+    }
+
+    /**
+     * Formata os usos da planta para exibição na tela de detalhes.
+     */
+    public static String formatarUsosPlanta(String usos) {
+<span class="fc bfc" id="L139" title="All 4 branches covered.">        return (usos != null &amp;&amp; !usos.trim().isEmpty()) ? usos : USOS_PADRAO;</span>
+    }
+
+    /**
+     * Formata o texto do botão de reação &quot;Útil (X)&quot;.
+     */
+    public static String formatarTextoReacoes(Long reacoes) {
+<span class="fc bfc" id="L146" title="All 4 branches covered.">        long total = (reacoes != null &amp;&amp; reacoes &gt; 0) ? reacoes : 0L;</span>
+<span class="fc" id="L147">        return &quot;Útil (&quot; + total + &quot;)&quot;;</span>
+    }
+
+    /**
+     * Formata uma linha do histórico de publicações do usuário no perfil.
+     */
+    public static String formatarItemHistorico(String nomePlanta, String usos) {
+<span class="fc" id="L154">        String nomeFormatado = formatarNomePlanta(nomePlanta);</span>
+<span class="pc bpc" id="L155" title="1 of 4 branches missed.">        String usosFormatado = (usos != null &amp;&amp; !usos.trim().isEmpty()) ? usos : USOS_PADRAO;</span>
+<span class="fc" id="L156">        return nomeFormatado + &quot; - &quot; + usosFormatado;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ImagemUtils.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.preservars.domain</a> &gt; <span class="el_source">ImagemUtils.java</span></div><h1>ImagemUtils.java</h1><pre class="source lang-java linenums">package com.example.preservars.domain;
+
+/**
+ * Utilitário de domínio para cálculos geométricos de redimensionamento proporcional
+ * e orientação EXIF de imagens das plantas.
+ */
+public final class ImagemUtils {
+
+    public static final int TAMANHO_MAXIMO_PADRAO = 1024;
+
+    // Constantes padrão da especificação EXIF (compatíveis com android.media.ExifInterface)
+    public static final int EXIF_ORIENTATION_UNDEFINED = 0;
+    public static final int EXIF_ORIENTATION_NORMAL = 1;
+    public static final int EXIF_ORIENTATION_ROTATE_180 = 3;
+    public static final int EXIF_ORIENTATION_ROTATE_90 = 6;
+    public static final int EXIF_ORIENTATION_ROTATE_270 = 8;
+
+    private ImagemUtils() {
+        // Classe utilitária
+    }
+
+    /**
+     * Calcula as novas dimensões [largura, altura] mantendo a proporção original
+     * limitada ao tamanhoMaximo no maior eixo.
+     *
+     * @param larguraOriginal largura original da imagem em pixels (&gt; 0)
+     * @param alturaOriginal  altura original da imagem em pixels (&gt; 0)
+     * @param tamanhoMaximo   limite máximo da maior dimensão (&gt; 0)
+     * @return array de 2 posições contendo {novaLargura, novaAltura}
+     */
+    public static int[] calcularDimensoesProporcionais(
+            int larguraOriginal,
+            int alturaOriginal,
+            int tamanhoMaximo
+    ) {
+<span class="fc bfc" id="L36" title="All 6 branches covered.">        if (larguraOriginal &lt;= 0 || alturaOriginal &lt;= 0 || tamanhoMaximo &lt;= 0) {</span>
+<span class="fc" id="L37">            throw new IllegalArgumentException(&quot;As dimensões e o tamanho máximo devem ser positivos&quot;);</span>
+        }
+
+<span class="fc" id="L40">        int largura = larguraOriginal;</span>
+<span class="fc" id="L41">        int altura = alturaOriginal;</span>
+<span class="fc" id="L42">        float proporcao = (float) largura / (float) altura;</span>
+
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (proporcao &gt; 1.0f) {</span>
+<span class="fc" id="L45">            largura = tamanhoMaximo;</span>
+<span class="fc" id="L46">            altura = Math.max(1, (int) (largura / proporcao));</span>
+        } else {
+<span class="fc" id="L48">            altura = tamanhoMaximo;</span>
+<span class="fc" id="L49">            largura = Math.max(1, (int) (altura * proporcao));</span>
+        }
+
+<span class="fc" id="L52">        return new int[]{largura, altura};</span>
+    }
+
+    /**
+     * Converte a constante de orientação EXIF em graus de rotação (0, 90, 180 ou 270).
+     */
+    public static int obterAnguloRotacaoExif(int orientacaoExif) {
+<span class="fc bfc" id="L59" title="All 4 branches covered.">        switch (orientacaoExif) {</span>
+            case EXIF_ORIENTATION_ROTATE_90:
+<span class="fc" id="L61">                return 90;</span>
+            case EXIF_ORIENTATION_ROTATE_180:
+<span class="fc" id="L63">                return 180;</span>
+            case EXIF_ORIENTATION_ROTATE_270:
+<span class="fc" id="L65">                return 270;</span>
+            default:
+<span class="fc" id="L67">                return 0;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

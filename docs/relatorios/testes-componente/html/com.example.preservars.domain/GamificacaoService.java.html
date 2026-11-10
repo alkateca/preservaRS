@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GamificacaoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.preservars.domain</a> &gt; <span class="el_source">GamificacaoService.java</span></div><h1>GamificacaoService.java</h1><pre class="source lang-java linenums">package com.example.preservars.domain;
+
+import com.example.preservars.repository.UsuarioRepository;
+
+/**
+ * Serviço de domínio responsável pelas regras de negócio de gamificação,
+ * missões diárias/sociais, bônus de login e cálculos de ranking do PreservaRS.
+ */
+public class GamificacaoService {
+
+    public static final long COOLDOWN_24H_MS = 86_400_000L;
+    public static final long UMA_HORA_MS = 3_600_000L;
+    public static final int PONTOS_BONUS_DIARIO = 5;
+    public static final int PONTOS_MISSAO_SOCIAL = 50;
+    public static final int PONTOS_MISSAO_DIARIA = 50;
+
+    private final UsuarioRepository usuarioRepository;
+
+    public GamificacaoService() {
+<span class="fc" id="L20">        this(null);</span>
+<span class="fc" id="L21">    }</span>
+
+<span class="fc" id="L23">    public GamificacaoService(UsuarioRepository usuarioRepository) {</span>
+<span class="fc" id="L24">        this.usuarioRepository = usuarioRepository;</span>
+<span class="fc" id="L25">    }</span>
+
+    /**
+     * Verifica se já se passaram mais de 24 horas (86.400.000 ms) desde a última execução.
+     */
+    public static boolean isCooldownConcluido(long currentTimeMs, long ultimaExecucaoMs) {
+<span class="fc bfc" id="L31" title="All 4 branches covered.">        if (currentTimeMs &lt; 0 || ultimaExecucaoMs &lt; 0) {</span>
+<span class="fc" id="L32">            throw new IllegalArgumentException(&quot;Timestamps não podem ser negativos&quot;);</span>
+        }
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        return (currentTimeMs - ultimaExecucaoMs) &gt; COOLDOWN_24H_MS;</span>
+    }
+
+    /**
+     * Calcula quantas horas restam para completar o ciclo de 24 horas.
+     * Caso o valor calculado seja menor ou igual a 0, retorna no mínimo 1 hora.
+     */
+    public static long calcularHorasRestantes(long currentTimeMs, long ultimaExecucaoMs) {
+<span class="fc bfc" id="L42" title="All 2 branches covered.">        if (isCooldownConcluido(currentTimeMs, ultimaExecucaoMs)) {</span>
+<span class="fc" id="L43">            return 0L;</span>
+        }
+<span class="fc" id="L45">        long tempoDecorrido = Math.max(0L, currentTimeMs - ultimaExecucaoMs);</span>
+<span class="fc" id="L46">        long horasRestantes = 24L - (tempoDecorrido / UMA_HORA_MS);</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        return horasRestantes &lt;= 0L ? 1L : horasRestantes;</span>
+    }
+
+    /**
+     * Retorna o texto formatado do status da Missão Diária exibido na ProfileActivity.
+     */
+    public static String formatarStatusMissaoDiaria(long currentTimeMs, long ultimaDiariaMs) {
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (isCooldownConcluido(currentTimeMs, ultimaDiariaMs)) {</span>
+<span class="fc" id="L55">            return &quot;Missão Diária: DISPONÍVEL (+50 Pts)&quot;;</span>
+        }
+<span class="fc" id="L57">        long horasRestantes = calcularHorasRestantes(currentTimeMs, ultimaDiariaMs);</span>
+<span class="fc" id="L58">        return &quot;Missão Diária: Concluída! Retorna em &quot; + horasRestantes + &quot;h&quot;;</span>
+    }
+
+    /**
+     * Retorna o texto formatado do status da Missão Social exibido na ProfileActivity.
+     */
+    public static String formatarStatusMissaoSocial(long currentTimeMs, long ultimaEspecialMs) {
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        if (isCooldownConcluido(currentTimeMs, ultimaEspecialMs)) {</span>
+<span class="fc" id="L66">            return &quot;Missão Social: Ver outro post (+50 Pts)&quot;;</span>
+        }
+<span class="fc" id="L68">        long horasRestantes = calcularHorasRestantes(currentTimeMs, ultimaEspecialMs);</span>
+<span class="fc" id="L69">        return &quot;Missão Social: Concluída! Retorna em &quot; + horasRestantes + &quot;h&quot;;</span>
+    }
+
+    /**
+     * Verifica se o usuário cumpre todas as regras para concluir a Missão Social:
+     * 1. O post possui dono válido e o usuário atual está autenticado;
+     * 2. O dono do post NÃO é o próprio usuário;
+     * 3. Já se passaram mais de 24 horas desde a última missão especial.
+     */
+    public static boolean podeConcluirMissaoSocial(
+            String donoDoPostId,
+            String meuId,
+            long currentTimeMs,
+            long ultimaEspecialMs
+    ) {
+<span class="fc bfc" id="L84" title="All 4 branches covered.">        if (donoDoPostId == null || donoDoPostId.trim().isEmpty()) {</span>
+<span class="fc" id="L85">            return false;</span>
+        }
+<span class="fc bfc" id="L87" title="All 4 branches covered.">        if (meuId == null || meuId.trim().isEmpty()) {</span>
+<span class="fc" id="L88">            return false;</span>
+        }
+<span class="fc bfc" id="L90" title="All 2 branches covered.">        if (donoDoPostId.equals(meuId)) {</span>
+<span class="fc" id="L91">            return false;</span>
+        }
+<span class="fc" id="L93">        return isCooldownConcluido(currentTimeMs, ultimaEspecialMs);</span>
+    }
+
+    /**
+     * Processa o login diário de um usuário junto ao repositório.
+     *
+     * @return quantidade de pontos concedidos (5 se elegível ou primeiro acesso, 0 caso contrário)
+     */
+    public int processarLoginDiario(
+            String userId,
+            boolean usuarioJaExiste,
+            long ultimoLoginMs,
+            long currentTimeMs
+    ) {
+<span class="fc bfc" id="L107" title="All 4 branches covered.">        if (userId == null || userId.trim().isEmpty()) {</span>
+<span class="fc" id="L108">            return 0;</span>
+        }
+<span class="fc bfc" id="L110" title="All 2 branches covered.">        if (!usuarioJaExiste) {</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">            if (usuarioRepository != null) {</span>
+<span class="fc" id="L112">                usuarioRepository.criarUsuarioInicial(userId, PONTOS_BONUS_DIARIO, currentTimeMs);</span>
+            }
+<span class="fc" id="L114">            return PONTOS_BONUS_DIARIO;</span>
+        }
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        if (isCooldownConcluido(currentTimeMs, ultimoLoginMs)) {</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">            if (usuarioRepository != null) {</span>
+<span class="fc" id="L118">                usuarioRepository.concederBonusDiario(userId, PONTOS_BONUS_DIARIO, currentTimeMs);</span>
+            }
+<span class="fc" id="L120">            return PONTOS_BONUS_DIARIO;</span>
+        }
+<span class="fc" id="L122">        return 0;</span>
+    }
+
+    /**
+     * Processa a avaliação e concessão de pontos da Missão Social ao visualizar uma publicação.
+     *
+     * @return quantidade de pontos concedidos (50 se elegível, 0 caso contrário)
+     */
+    public int processarMissaoSocial(
+            String donoDoPostId,
+            String meuId,
+            long currentTimeMs,
+            long ultimaEspecialMs
+    ) {
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        if (podeConcluirMissaoSocial(donoDoPostId, meuId, currentTimeMs, ultimaEspecialMs)) {</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">            if (usuarioRepository != null) {</span>
+<span class="fc" id="L138">                usuarioRepository.concederPontosMissaoSocial(meuId, PONTOS_MISSAO_SOCIAL, currentTimeMs);</span>
+            }
+<span class="fc" id="L140">            return PONTOS_MISSAO_SOCIAL;</span>
+        }
+<span class="fc" id="L142">        return 0;</span>
+    }
+
+    /**
+     * Calcula a posição do usuário no ranking global a partir da quantidade de usuários
+     * com pontuação estritamente superior.
+     */
+    public static long calcularPosicaoRanking(long pessoasNaFrente) {
+<span class="fc bfc" id="L150" title="All 2 branches covered.">        if (pessoasNaFrente &lt; 0) {</span>
+<span class="fc" id="L151">            throw new IllegalArgumentException(&quot;Quantidade de pessoas na frente não pode ser negativa&quot;);</span>
+        }
+<span class="fc" id="L153">        return pessoasNaFrente + 1L;</span>
+    }
+
+    /**
+     * Formata a posição do ranking global para exibição no painel do perfil (ex.: &quot;#1&quot;).
+     */
+    public static String formatarPosicaoRanking(long pessoasNaFrente) {
+<span class="fc" id="L160">        return &quot;#&quot; + calcularPosicaoRanking(pessoasNaFrente);</span>
+    }
+
+    /**
+     * Formata o rótulo de posição na lista do RankingActivity (ex.: &quot;1º&quot;).
+     */
+    public static String formatarPosicaoLista(int indiceZeroBased) {
+<span class="fc bfc" id="L167" title="All 2 branches covered.">        if (indiceZeroBased &lt; 0) {</span>
+<span class="fc" id="L168">            throw new IllegalArgumentException(&quot;Índice não pode ser negativo&quot;);</span>
+        }
+<span class="fc" id="L170">        return (indiceZeroBased + 1) + &quot;º&quot;;</span>
+    }
+
+    /**
+     * Formata os pontos na lista de ranking (ex.: &quot;150 pts&quot;).
+     */
+    public static String formatarPontosRanking(long pontos) {
+<span class="fc" id="L177">        return pontos + &quot; pts&quot;;</span>
+    }
+
+    /**
+     * Normaliza o nome de exibição do usuário no ranking quando ausente.
+     */
+    public static String normalizarNomeRanking(String nome) {
+<span class="fc bfc" id="L184" title="All 4 branches covered.">        if (nome == null || nome.trim().isEmpty()) {</span>
+<span class="fc" id="L185">            return &quot;Usuário Anônimo&quot;;</span>
+        }
+<span class="fc" id="L187">        return nome.trim();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

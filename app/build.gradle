@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
+    id 'pmd'
+    id 'jacoco'
 }
 
 android {
@@ -29,6 +31,123 @@ android {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        htmlReport true
+        xmlReport true
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.all {
+            useJUnitPlatform()
+            jacoco {
+                includeNoLocationClasses = true
+                excludes = ['jdk.internal.*']
+            }
+        }
+    }
+}
+
+jacoco {
+    toolVersion = "0.8.12"
+}
+
+configurations {
+    standaloneTestImplementation
+}
+
+tasks.register('compileStandaloneMain', JavaCompile) {
+    description = 'Compila as classes de dominio, repositorio, componentes e sistema na JVM'
+    source = fileTree(dir: 'src/main/java', includes: [
+            'com/example/preservars/domain/**/*.java',
+            'com/example/preservars/repository/**/*.java',
+            'com/example/preservars/component/**/*.java',
+            'com/example/preservars/system/**/*.java'
+    ])
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir("classes/standalone/main")
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('compileStandaloneTest', JavaCompile) {
+    dependsOn 'compileStandaloneMain'
+    description = 'Compila as suites de testes unitarios, de componente e de sistema'
+    source = fileTree(dir: 'src/test/java', includes: ['**/*.java'])
+    classpath = files(
+            layout.buildDirectory.dir("classes/standalone/main"),
+            configurations.standaloneTestImplementation
+    )
+    destinationDirectory = layout.buildDirectory.dir("classes/standalone/test")
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('unitTest', Test) {
+    dependsOn 'compileStandaloneTest'
+    group = 'verification'
+    description = 'Executa a suite de testes (JUnit 5 + Mockito) na JVM com cobertura JaCoCo'
+    testClassesDirs = files(layout.buildDirectory.dir("classes/standalone/test"))
+    classpath = files(
+            layout.buildDirectory.dir("classes/standalone/main"),
+            layout.buildDirectory.dir("classes/standalone/test"),
+            configurations.standaloneTestImplementation
+    )
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+    jacoco {
+        destinationFile = layout.buildDirectory.file("jacoco/unitTest.exec").get().asFile
+        includes = ['com.example.preservars.*']
+    }
+}
+
+tasks.register('jacocoTestReport', JacocoReport) {
+    dependsOn 'unitTest'
+    group = 'verification'
+    description = 'Gera relatorio de cobertura de testes com JaCoCo'
+
+    reports {
+        xml.required = true
+        html.required = true
+    }
+
+    sourceDirectories.setFrom(files("${project.projectDir}/src/main/java"))
+    classDirectories.setFrom(files(layout.buildDirectory.dir("classes/standalone/main")))
+    executionData.setFrom(files(layout.buildDirectory.file("jacoco/unitTest.exec")))
+}
+
+pmd {
+    toolVersion = "6.55.0"
+    consoleOutput = true
+    ignoreFailures = true
+    ruleSets = []
+    ruleSetFiles = files("config/pmd/pmd-ruleset.xml")
+}
+
+tasks.register('pmd', Pmd) {
+    description = 'Executa analise estatica de codigo Java com PMD'
+    group = 'verification'
+    source = fileTree('src/main/java')
+    include '**/*.java'
+    exclude '**/gen/**', '**/R.java', '**/BuildConfig.java'
+    ruleSets = []
+    ruleSetFiles = files("config/pmd/pmd-ruleset.xml")
+
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+tasks.named('check') {
+    dependsOn 'pmd', 'unitTest', 'jacocoTestReport'
 }
 
 dependencies {
@@ -63,5 +182,22 @@ dependencies {
     //config de hora
     implementation "androidx.work:work-runtime:2.9.0"
 
+    // Testes Unitários (JUnit 5 + Mockito)
+    testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.2"
+    testImplementation "org.junit.jupiter:junit-jupiter-params:5.10.2"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.2"
+    testRuntimeOnly "org.junit.vintage:junit-vintage-engine:5.10.2"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.2"
+    testImplementation "org.mockito:mockito-core:5.11.0"
+    testImplementation "org.mockito:mockito-junit-jupiter:5.11.0"
 
+    standaloneTestImplementation "junit:junit:4.13.2"
+    standaloneTestImplementation "org.apiguardian:apiguardian-api:1.1.2"
+    standaloneTestImplementation "org.junit.jupiter:junit-jupiter-api:5.10.2"
+    standaloneTestImplementation "org.junit.jupiter:junit-jupiter-params:5.10.2"
+    standaloneTestImplementation "org.junit.jupiter:junit-jupiter-engine:5.10.2"
+    standaloneTestImplementation "org.junit.vintage:junit-vintage-engine:5.10.2"
+    standaloneTestImplementation "org.junit.platform:junit-platform-launcher:1.10.2"
+    standaloneTestImplementation "org.mockito:mockito-core:5.11.0"
+    standaloneTestImplementation "org.mockito:mockito-junit-jupiter:5.11.0"
 }

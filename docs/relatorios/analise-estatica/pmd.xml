@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd" version="6.55.0" timestamp="2026-11-10T13:50:34.563">
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\DetalhePublicacaoActivity.java">
+<violation beginline="21" endline="21" begincolumn="13" endcolumn="52" rule="OneDeclarationPerLine" ruleset="Best Practices" package="com.example.preservars" class="DetalhePublicacaoActivity" variable="VariableDeclaratorId, VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#onedeclarationperline" priority="4">
+Use one line for each declaration, it enhances code readability.
+</violation>
+<violation beginline="22" endline="22" begincolumn="13" endcolumn="43" rule="SingularField" ruleset="Design" package="com.example.preservars" class="DetalhePublicacaoActivity" variable="VariableDeclaratorId, VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#singularfield" priority="3">
+Perhaps 'btnDenunciar' could be replaced by a local variable.
+</violation>
+<violation beginline="22" endline="22" begincolumn="13" endcolumn="43" rule="OneDeclarationPerLine" ruleset="Best Practices" package="com.example.preservars" class="DetalhePublicacaoActivity" variable="VariableDeclaratorId, VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#onedeclarationperline" priority="4">
+Use one line for each declaration, it enhances code readability.
+</violation>
+<violation beginline="77" endline="77" begincolumn="38" endcolumn="46" rule="AvoidCatchingGenericException" ruleset="Design" package="com.example.preservars" class="DetalhePublicacaoActivity" method="carregarDetalhesDaPlanta" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="78" endline="78" begincolumn="33" endcolumn="51" rule="AvoidPrintStackTrace" ruleset="Best Practices" package="com.example.preservars" class="DetalhePublicacaoActivity" method="carregarDetalhesDaPlanta" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#avoidprintstacktrace" priority="3">
+Avoid printStackTrace(); use a logger call instead.
+</violation>
+<violation beginline="110" endline="110" begincolumn="56" endcolumn="63" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.example.preservars" class="DetalhePublicacaoActivity" method="verificarMissaoSocial" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using Literals in Conditional Statements
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\HomeActivity.java">
+<violation beginline="80" endline="80" begincolumn="37" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.preservars" class="HomeActivity" method="onCreate" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "latitude" appears 4 times in this file; the first occurrence is on line 80
+</violation>
+<violation beginline="81" endline="81" begincolumn="37" endcolumn="47" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.preservars" class="HomeActivity" method="onCreate" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "longitude" appears 4 times in this file; the first occurrence is on line 81
+</violation>
+<violation beginline="208" endline="208" begincolumn="37" endcolumn="90" rule="AvoidInstantiatingObjectsInLoops" ruleset="Performance" package="com.example.preservars" class="HomeActivity" method="carregarPublicacoesNoMapa" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#avoidinstantiatingobjectsinloops" priority="3">
+Avoid instantiating new objects inside loops
+</violation>
+<violation beginline="212" endline="212" begincolumn="37" endcolumn="89" rule="AvoidInstantiatingObjectsInLoops" ruleset="Performance" package="com.example.preservars" class="HomeActivity" method="carregarPublicacoesNoMapa" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#avoidinstantiatingobjectsinloops" priority="3">
+Avoid instantiating new objects inside loops
+</violation>
+<violation beginline="244" endline="244" begincolumn="62" endcolumn="74" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.preservars" class="HomeActivity" method="verificarLoginDiario" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "ultimoLogin" appears 4 times in this file; the first occurrence is on line 244
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\MainActivity.java">
+<violation beginline="20" endline="22" begincolumn="13" endcolumn="13" rule="CollapsibleIfStatements" ruleset="Design" package="com.example.preservars" class="MainActivity" method="onCreate" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#collapsibleifstatements" priority="3">
+These nested if statements could be combined
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\NovaPublicacaoActivity.java">
+<violation beginline="1" endline="278" begincolumn="1" endcolumn="1" rule="ExcessiveImports" ruleset="Design" package="com.example.preservars" class="NovaPublicacaoActivity" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#excessiveimports" priority="3">
+A high number of imports can indicate a high degree of coupling within an object.
+</violation>
+<violation beginline="45" endline="45" begincolumn="13" endcolumn="44" rule="OneDeclarationPerLine" ruleset="Best Practices" package="com.example.preservars" class="NovaPublicacaoActivity" variable="VariableDeclaratorId, VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#onedeclarationperline" priority="4">
+Use one line for each declaration, it enhances code readability.
+</violation>
+<violation beginline="50" endline="50" begincolumn="13" endcolumn="39" rule="OneDeclarationPerLine" ruleset="Best Practices" package="com.example.preservars" class="NovaPublicacaoActivity" variable="VariableDeclaratorId, VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#onedeclarationperline" priority="4">
+Use one line for each declaration, it enhances code readability.
+</violation>
+<violation beginline="52" endline="52" begincolumn="30" endcolumn="39" rule="UnusedPrivateField" ruleset="Best Practices" package="com.example.preservars" class="NovaPublicacaoActivity" variable="storageRef" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#unusedprivatefield" priority="3">
+Avoid unused private fields such as 'storageRef'.
+</violation>
+<violation beginline="52" endline="52" begincolumn="13" endcolumn="40" rule="SingularField" ruleset="Design" package="com.example.preservars" class="NovaPublicacaoActivity" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#singularfield" priority="3">
+Perhaps 'storageRef' could be replaced by a local variable.
+</violation>
+<violation beginline="67" endline="67" begincolumn="48" endcolumn="56" rule="UnusedPrivateField" ruleset="Best Practices" package="com.example.preservars" class="NovaPublicacaoActivity" variable="tirarFoto" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#unusedprivatefield" priority="3">
+Avoid unused private fields such as 'tirarFoto'.
+</violation>
+<violation beginline="132" endline="132" begincolumn="29" endcolumn="30" rule="UnusedAssignment" ruleset="Best Practices" package="com.example.preservars" class="NovaPublicacaoActivity" method="salvarNoFirebase" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#unusedassignment" priority="3">
+The initializer for variable 'base64Foto' is never used (overwritten on line 153)
+</violation>
+<violation beginline="138" endline="138" begincolumn="29" endcolumn="39" rule="CloseResource" ruleset="Error Prone" package="com.example.preservars" class="NovaPublicacaoActivity" method="salvarNoFirebase" variable="inputStream" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#closeresource" priority="3">
+Ensure that resources like this InputStream object are closed after use
+</violation>
+<violation beginline="160" endline="160" begincolumn="18" endcolumn="26" rule="AvoidCatchingGenericException" ruleset="Design" package="com.example.preservars" class="NovaPublicacaoActivity" method="salvarNoFirebase" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="170" endline="170" begincolumn="25" endcolumn="29" rule="CloseResource" ruleset="Error Prone" package="com.example.preservars" class="NovaPublicacaoActivity" method="corrigirRotacaoDaFoto" variable="input" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#closeresource" priority="3">
+Ensure that resources like this InputStream object are closed after use
+</violation>
+<violation beginline="175" endline="185" begincolumn="13" endcolumn="13" rule="SwitchStmtsShouldHaveDefault" ruleset="Best Practices" package="com.example.preservars" class="NovaPublicacaoActivity" method="corrigirRotacaoDaFoto" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#switchstmtsshouldhavedefault" priority="3">
+Switch statements should be exhaustive, add a default case (or missing enum branches)
+</violation>
+<violation beginline="189" endline="189" begincolumn="18" endcolumn="26" rule="AvoidCatchingGenericException" ruleset="Design" package="com.example.preservars" class="NovaPublicacaoActivity" method="corrigirRotacaoDaFoto" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="190" endline="190" begincolumn="13" endcolumn="31" rule="AvoidPrintStackTrace" ruleset="Best Practices" package="com.example.preservars" class="NovaPublicacaoActivity" method="corrigirRotacaoDaFoto" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#avoidprintstacktrace" priority="3">
+Avoid printStackTrace(); use a logger call instead.
+</violation>
+<violation beginline="204" endline="204" begincolumn="20" endcolumn="59" rule="UnusedPrivateMethod" ruleset="Best Practices" package="com.example.preservars" class="NovaPublicacaoActivity" method="converterBitmapParaBase64" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#unusedprivatemethod" priority="3">
+Avoid unused private methods such as 'converterBitmapParaBase64(Bitmap)'.
+</violation>
+<violation beginline="243" endline="243" begincolumn="28" endcolumn="31" rule="UnusedAssignment" ruleset="Best Practices" package="com.example.preservars" class="NovaPublicacaoActivity" method="abrirCameraAltaResolucao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#unusedassignment" priority="3">
+The initializer for variable 'arquivoFoto' is never used (overwritten on line 245)
+</violation>
+<violation beginline="270" endline="270" begincolumn="28" endcolumn="66" rule="SimpleDateFormatNeedsLocale" ruleset="Error Prone" package="com.example.preservars" class="NovaPublicacaoActivity" method="criarArquivoDeImagem" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#simpledateformatneedslocale" priority="3">
+When instantiating a SimpleDateFormat object, specify a Locale
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\ProfileActivity.java">
+<violation beginline="34" endline="34" begincolumn="13" endcolumn="37" rule="SingularField" ruleset="Design" package="com.example.preservars" class="ProfileActivity" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#singularfield" priority="3">
+Perhaps 'listUserHistory' could be replaced by a local variable.
+</violation>
+<violation beginline="40" endline="40" begincolumn="13" endcolumn="47" rule="OneDeclarationPerLine" ruleset="Best Practices" package="com.example.preservars" class="ProfileActivity" variable="VariableDeclaratorId, VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#onedeclarationperline" priority="4">
+Use one line for each declaration, it enhances code readability.
+</violation>
+<violation beginline="45" endline="45" begincolumn="13" endcolumn="98" rule="OneDeclarationPerLine" ruleset="Best Practices" package="com.example.preservars" class="ProfileActivity" variable="VariableDeclaratorId, VariableDeclaratorId, VariableDeclaratorId, VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#onedeclarationperline" priority="4">
+Use one line for each declaration, it enhances code readability.
+</violation>
+<violation beginline="92" endline="159" begincolumn="13" endcolumn="5" rule="CognitiveComplexity" ruleset="Design" package="com.example.preservars" class="ProfileActivity" method="carregarDadosDoUsuario" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'carregarDadosDoUsuario()' has a cognitive complexity of 31, current threshold is 15
+</violation>
+<violation beginline="92" endline="159" begincolumn="13" endcolumn="5" rule="NPathComplexity" ruleset="Design" package="com.example.preservars" class="ProfileActivity" method="carregarDadosDoUsuario" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#npathcomplexity" priority="3">
+The method 'carregarDadosDoUsuario()' has an NPath complexity of 3457, current threshold is 200
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\RankingActivity.java">
+<violation beginline="23" endline="23" begincolumn="13" endcolumn="41" rule="SingularField" ruleset="Design" package="com.example.preservars" class="RankingActivity" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#singularfield" priority="3">
+Perhaps 'recyclerRanking' could be replaced by a local variable.
+</violation>
+<violation beginline="54" endline="54" begincolumn="44" endcolumn="60" rule="AvoidInstantiatingObjectsInLoops" ruleset="Performance" package="com.example.preservars" class="RankingActivity" method="carregarRanking" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#avoidinstantiatingobjectsinloops" priority="3">
+Avoid instantiating new objects inside loops
+</violation>
+<violation beginline="76" endline="76" begincolumn="35" endcolumn="42" rule="ImmutableField" ruleset="Design" package="com.example.preservars" class="RankingActivity$RankingAdapter" variable="usuarios" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#immutablefield" priority="3">
+Private field 'usuarios' could be made final; it is only initialized in the declaration or constructor.
+</violation>
+<violation beginline="115" endline="115" begincolumn="13" endcolumn="66" rule="OneDeclarationPerLine" ruleset="Best Practices" package="com.example.preservars" class="RankingActivity$RankingAdapter$RankingViewHolder" variable="VariableDeclaratorId, VariableDeclaratorId, VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_bestpractices.html#onedeclarationperline" priority="4">
+Use one line for each declaration, it enhances code readability.
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\component\MapaPublicacaoComponent.java">
+<violation beginline="23" endline="63" begincolumn="19" endcolumn="5" rule="DataClass" ruleset="Design" package="com.example.preservars.component" class="MapaPublicacaoComponent$PinoMapaDto" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'PinoMapaDto' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=5, WMC=6)
+</violation>
+<violation beginline="65" endline="119" begincolumn="19" endcolumn="5" rule="DataClass" ruleset="Design" package="com.example.preservars.component" class="MapaPublicacaoComponent$DetalhePublicacaoDto" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'DetalhePublicacaoDto' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=7, WMC=8)
+</violation>
+<violation beginline="142" endline="152" begincolumn="43" endcolumn="5" rule="UseObjectForClearerAPI" ruleset="Design" package="com.example.preservars.component" class="MapaPublicacaoComponent" method="criarPublicacaoComImagem" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#useobjectforclearerapi" priority="3">
+Rather than using a lot of String arguments, consider using a container object for those values.
+</violation>
+<violation beginline="142" endline="183" begincolumn="12" endcolumn="5" rule="CyclomaticComplexity" ruleset="Design" package="com.example.preservars.component" class="MapaPublicacaoComponent" method="criarPublicacaoComImagem" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'criarPublicacaoComImagem(String, String, String, int, int, double, double, String, long)' has a cyclomatic complexity of 10.
+</violation>
+<violation beginline="153" endline="153" begincolumn="55" endcolumn="81" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.component" class="MapaPublicacaoComponent" method="criarPublicacaoComImagem" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="168" endline="168" begincolumn="33" endcolumn="56" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.component" class="MapaPublicacaoComponent" method="criarPublicacaoComImagem" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\component\PreferenciasETarefasComponent.java">
+<violation beginline="26" endline="73" begincolumn="19" endcolumn="5" rule="DataClass" ruleset="Design" package="com.example.preservars.component" class="PreferenciasETarefasComponent$NotificacaoMissaoDto" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'NotificacaoMissaoDto' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=6, WMC=7)
+</violation>
+<violation beginline="76" endline="76" begincolumn="21" endcolumn="53" rule="RedundantFieldInitializer" ruleset="Performance" package="com.example.preservars.component" class="PreferenciasETarefasComponent" variable="trabalhoPeriodicoAgendado" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#redundantfieldinitializer" priority="3">
+Avoid using redundant field initializer for 'trabalhoPeriodicoAgendado'
+</violation>
+<violation beginline="77" endline="77" begincolumn="17" endcolumn="45" rule="RedundantFieldInitializer" ruleset="Performance" package="com.example.preservars.component" class="PreferenciasETarefasComponent" variable="totalExecucoesAgendamento" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#redundantfieldinitializer" priority="3">
+Avoid using redundant field initializer for 'totalExecucoesAgendamento'
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\component\RankingComponent.java">
+<violation beginline="19" endline="59" begincolumn="19" endcolumn="5" rule="DataClass" ruleset="Design" package="com.example.preservars.component" class="RankingComponent$ItemRankingDto" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'ItemRankingDto' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=5, WMC=6)
+</violation>
+<violation beginline="61" endline="115" begincolumn="19" endcolumn="5" rule="DataClass" ruleset="Design" package="com.example.preservars.component" class="RankingComponent$PainelPerfilDto" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'PainelPerfilDto' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=7, WMC=8)
+</violation>
+<violation beginline="132" endline="138" begincolumn="37" endcolumn="5" rule="UseObjectForClearerAPI" ruleset="Design" package="com.example.preservars.component" class="RankingComponent" method="registrarAcessoDiario" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#useobjectforclearerapi" priority="3">
+Rather than using a lot of String arguments, consider using a container object for those values.
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\domain\GamificacaoService.java">
+<violation beginline="84" endline="84" begincolumn="37" endcolumn="65" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="GamificacaoService" method="podeConcluirMissaoSocial" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="87" endline="87" begincolumn="30" endcolumn="51" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="GamificacaoService" method="podeConcluirMissaoSocial" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="107" endline="107" begincolumn="31" endcolumn="53" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="GamificacaoService" method="processarLoginDiario" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="184" endline="184" begincolumn="29" endcolumn="49" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="GamificacaoService" method="normalizarNomeRanking" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\domain\ImagemUtils.java">
+<violation beginline="44" endline="44" begincolumn="25" endcolumn="28" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.example.preservars.domain" class="ImagemUtils" method="calcularDimensoesProporcionais" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using Literals in Conditional Statements
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\domain\PublicacaoService.java">
+<violation beginline="33" endline="33" begincolumn="55" endcolumn="81" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="PublicacaoService" method="isFormularioValido" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="50" endline="58" begincolumn="65" endcolumn="5" rule="UseObjectForClearerAPI" ruleset="Design" package="com.example.preservars.domain" class="PublicacaoService" method="construirPayloadPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#useobjectforclearerapi" priority="3">
+Rather than using a lot of String arguments, consider using a container object for those values.
+</violation>
+<violation beginline="50" endline="81" begincolumn="19" endcolumn="5" rule="CyclomaticComplexity" ruleset="Design" package="com.example.preservars.domain" class="PublicacaoService" method="construirPayloadPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'construirPayloadPublicacao(String, String, String, double, double, String, long)' has a cyclomatic complexity of 12.
+</violation>
+<violation beginline="59" endline="59" begincolumn="35" endcolumn="61" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="PublicacaoService" method="construirPayloadPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="62" endline="62" begincolumn="35" endcolumn="61" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="PublicacaoService" method="construirPayloadPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="76" endline="76" begincolumn="32" endcolumn="54" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="PublicacaoService" method="construirPayloadPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="86" endline="94" begincolumn="55" endcolumn="5" rule="UseObjectForClearerAPI" ruleset="Design" package="com.example.preservars.domain" class="PublicacaoService" method="registrarNovaPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#useobjectforclearerapi" priority="3">
+Rather than using a lot of String arguments, consider using a container object for those values.
+</violation>
+<violation beginline="108" endline="108" begincolumn="35" endcolumn="61" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="PublicacaoService" method="registrarReacaoUtil" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="120" endline="120" begincolumn="35" endcolumn="61" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="PublicacaoService" method="denunciarPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="132" endline="132" begincolumn="34" endcolumn="54" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="PublicacaoService" method="formatarNomePlanta" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="139" endline="139" begincolumn="34" endcolumn="54" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="PublicacaoService" method="formatarUsosPlanta" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="155" endline="155" begincolumn="50" endcolumn="70" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.domain" class="PublicacaoService" method="formatarItemHistorico" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\repository\InMemoryPublicacaoRepository.java">
+<violation beginline="22" endline="31" begincolumn="25" endcolumn="5" rule="AvoidSynchronizedAtMethodLevel" ruleset="Multithreading" package="com.example.preservars.repository" class="InMemoryPublicacaoRepository" method="salvarPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_multithreading.html#avoidsynchronizedatmethodlevel" priority="3">
+Use block level rather than method level synchronization
+</violation>
+<violation beginline="26" endline="26" begincolumn="36" endcolumn="44" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.preservars.repository" class="InMemoryPublicacaoRepository" method="salvarPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "reacoes" appears 4 times in this file; the first occurrence is on line 26
+</violation>
+<violation beginline="34" endline="41" begincolumn="25" endcolumn="5" rule="AvoidSynchronizedAtMethodLevel" ruleset="Multithreading" package="com.example.preservars.repository" class="InMemoryPublicacaoRepository" method="incrementarReacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_multithreading.html#avoidsynchronizedatmethodlevel" priority="3">
+Use block level rather than method level synchronization
+</violation>
+<violation beginline="44" endline="50" begincolumn="25" endcolumn="5" rule="AvoidSynchronizedAtMethodLevel" ruleset="Multithreading" package="com.example.preservars.repository" class="InMemoryPublicacaoRepository" method="atualizarStatusAnalise" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_multithreading.html#avoidsynchronizedatmethodlevel" priority="3">
+Use block level rather than method level synchronization
+</violation>
+<violation beginline="52" endline="54" begincolumn="25" endcolumn="5" rule="AvoidSynchronizedAtMethodLevel" ruleset="Multithreading" package="com.example.preservars.repository" class="InMemoryPublicacaoRepository" method="getUltimoIdGerado" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_multithreading.html#avoidsynchronizedatmethodlevel" priority="3">
+Use block level rather than method level synchronization
+</violation>
+<violation beginline="56" endline="59" begincolumn="25" endcolumn="5" rule="AvoidSynchronizedAtMethodLevel" ruleset="Multithreading" package="com.example.preservars.repository" class="InMemoryPublicacaoRepository" method="buscarPorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_multithreading.html#avoidsynchronizedatmethodlevel" priority="3">
+Use block level rather than method level synchronization
+</violation>
+<violation beginline="61" endline="65" begincolumn="25" endcolumn="5" rule="AvoidSynchronizedAtMethodLevel" ruleset="Multithreading" package="com.example.preservars.repository" class="InMemoryPublicacaoRepository" method="listarTodas" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_multithreading.html#avoidsynchronizedatmethodlevel" priority="3">
+Use block level rather than method level synchronization
+</violation>
+<violation beginline="67" endline="72" begincolumn="25" endcolumn="5" rule="AvoidSynchronizedAtMethodLevel" ruleset="Multithreading" package="com.example.preservars.repository" class="InMemoryPublicacaoRepository" method="buscarPorUsuario" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_multithreading.html#avoidsynchronizedatmethodlevel" priority="3">
+Use block level rather than method level synchronization
+</violation>
+<violation beginline="74" endline="76" begincolumn="25" endcolumn="5" rule="AvoidSynchronizedAtMethodLevel" ruleset="Multithreading" package="com.example.preservars.repository" class="InMemoryPublicacaoRepository" method="totalPublicacoes" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_multithreading.html#avoidsynchronizedatmethodlevel" priority="3">
+Use block level rather than method level synchronization
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\repository\InMemoryUsuarioRepository.java">
+<violation beginline="17" endline="90" begincolumn="19" endcolumn="5" rule="DataClass" ruleset="Design" package="com.example.preservars.repository" class="InMemoryUsuarioRepository$RegistroUsuario" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'RegistroUsuario' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=15, WMC=16)
+</violation>
+<violation beginline="121" endline="121" begincolumn="34" endcolumn="91" rule="UseObjectForClearerAPI" ruleset="Design" package="com.example.preservars.repository" class="InMemoryUsuarioRepository" method="salvarDadosPerfil" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#useobjectforclearerapi" priority="3">
+Rather than using a lot of String arguments, consider using a container object for those values.
+</violation>
+</file>
+<file name="C:\Users\BARCA02\Desktop\preservaRS\app\src\main\java\com\example\preservars\system\PreservaRSSystemController.java">
+<violation beginline="38" endline="38" begincolumn="19" endcolumn="56" rule="SingularField" ruleset="Design" package="com.example.preservars.system" class="PreservaRSSystemController" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#singularfield" priority="3">
+Perhaps 'gamificacaoService' could be replaced by a local variable.
+</violation>
+<violation beginline="39" endline="39" begincolumn="19" endcolumn="54" rule="SingularField" ruleset="Design" package="com.example.preservars.system" class="PreservaRSSystemController" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#singularfield" priority="3">
+Perhaps 'publicacaoService' could be replaced by a local variable.
+</violation>
+<violation beginline="50" endline="50" begincolumn="21" endcolumn="50" rule="RedundantFieldInitializer" ruleset="Performance" package="com.example.preservars.system" class="PreservaRSSystemController" variable="dialogoDenunciaVisivel" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#redundantfieldinitializer" priority="3">
+Avoid using redundant field initializer for 'dialogoDenunciaVisivel'
+</violation>
+<violation beginline="75" endline="81" begincolumn="36" endcolumn="5" rule="UseObjectForClearerAPI" ruleset="Design" package="com.example.preservars.system" class="PreservaRSSystemController" method="autenticarComGoogle" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#useobjectforclearerapi" priority="3">
+Rather than using a lot of String arguments, consider using a container object for those values.
+</violation>
+<violation beginline="82" endline="82" begincolumn="31" endcolumn="53" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.system" class="PreservaRSSystemController" method="autenticarComGoogle" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+<violation beginline="136" endline="136" begincolumn="50" endcolumn="76" rule="InefficientEmptyStringCheck" ruleset="Performance" package="com.example.preservars.system" class="PreservaRSSystemController" method="submeterNovaPublicacao" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_performance.html#inefficientemptystringcheck" priority="3">
+String.trim().length() == 0 / String.trim().isEmpty() is an inefficient way to validate a blank String.
+</violation>
+</file>
+</pmd>

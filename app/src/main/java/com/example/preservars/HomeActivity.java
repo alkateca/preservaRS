@@ -244,11 +244,11 @@ public class HomeActivity extends AppCompatActivity implements OnMapReadyCallbac
                 long ultimoLogin = documentSnapshot.contains("ultimoLogin") ? documentSnapshot.getLong("ultimoLogin") : 0;
 
                 // Verifica se já se passaram 24h (86400000 ms) desde o último bônus de login
-                if (currentTime - ultimoLogin > 86400000) {
+                if (com.example.preservars.domain.GamificacaoService.isCooldownConcluido(currentTime, ultimoLogin)) {
 
                     // Dá 5 pontos pelo login diário e atualiza a data
                     db.collection("usuarios").document(userId).update(
-                            "pontos", com.google.firebase.firestore.FieldValue.increment(5),
+                            "pontos", com.google.firebase.firestore.FieldValue.increment(com.example.preservars.domain.GamificacaoService.PONTOS_BONUS_DIARIO),
                             "ultimoLogin", currentTime
                     ).addOnSuccessListener(aVoid -> {
                         android.widget.Toast.makeText(HomeActivity.this,
@@ -259,7 +259,7 @@ public class HomeActivity extends AppCompatActivity implements OnMapReadyCallbac
             } else {
                 // Se for a primeiríssima vez que o usuário entra no app, cria o registro dele já com 5 pontos
                 java.util.Map<String, Object> dadosIniciais = new java.util.HashMap<>();
-                dadosIniciais.put("pontos", 5);
+                dadosIniciais.put("pontos", com.example.preservars.domain.GamificacaoService.PONTOS_BONUS_DIARIO);
                 dadosIniciais.put("ultimoLogin", currentTime);
 
                 db.collection("usuarios").document(userId)

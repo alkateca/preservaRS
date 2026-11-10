@@ -64,11 +64,10 @@ public class DetalhePublicacaoActivity extends AppCompatActivity {
 
                         // Resgata o número de reações (se for null, assume 0)
                         Long reacoes = documentSnapshot.getLong("reacoes");
-                        long totalReacoes = (reacoes != null) ? reacoes : 0;
 
-                        txtDetalheNome.setText(nome != null ? nome : "Planta sem nome");
-                        txtDetalheUsos.setText(usos != null ? usos : "Sem informações.");
-                        btnReagir.setText("Útil (" + totalReacoes + ")");
+                        txtDetalheNome.setText(com.example.preservars.domain.PublicacaoService.formatarNomePlanta(nome));
+                        txtDetalheUsos.setText(com.example.preservars.domain.PublicacaoService.formatarUsosPlanta(usos));
+                        btnReagir.setText(com.example.preservars.domain.PublicacaoService.formatarTextoReacoes(reacoes));
 
                         if (fotoBase64 != null && !fotoBase64.isEmpty()) {
                             try {

@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PreservaRSSystemController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.preservars.system</a> &gt; <span class="el_source">PreservaRSSystemController.java</span></div><h1>PreservaRSSystemController.java</h1><pre class="source lang-java linenums">package com.example.preservars.system;
+
+import com.example.preservars.component.MapaPublicacaoComponent;
+import com.example.preservars.component.MapaPublicacaoComponent.DetalhePublicacaoDto;
+import com.example.preservars.component.MapaPublicacaoComponent.PinoMapaDto;
+import com.example.preservars.component.PreferenciasETarefasComponent;
+import com.example.preservars.component.PreferenciasETarefasComponent.NotificacaoMissaoDto;
+import com.example.preservars.component.RankingComponent;
+import com.example.preservars.component.RankingComponent.ItemRankingDto;
+import com.example.preservars.component.RankingComponent.PainelPerfilDto;
+import com.example.preservars.domain.GamificacaoService;
+import com.example.preservars.domain.PublicacaoService;
+import com.example.preservars.repository.InMemoryPublicacaoRepository;
+import com.example.preservars.repository.InMemoryUsuarioRepository;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Controlador de Sistema (End-to-End) que orquestra as jornadas completas do usuário final
+ * através das telas do PreservaRS (Login -&gt; Home/Mapa -&gt; Nova Publicação -&gt; Detalhes -&gt;
+ * Perfil -&gt; Ranking Global -&gt; Notificações), permitindo validar o comportamento do software
+ * como um todo.
+ */
+public class PreservaRSSystemController {
+
+<span class="fc" id="L27">    public enum TelaSistema {</span>
+<span class="fc" id="L28">        TELA_LOGIN,</span>
+<span class="fc" id="L29">        TELA_HOME,</span>
+<span class="fc" id="L30">        TELA_NOVA_PUBLICACAO,</span>
+<span class="fc" id="L31">        TELA_DETALHE_PUBLICACAO,</span>
+<span class="fc" id="L32">        TELA_PERFIL,</span>
+<span class="fc" id="L33">        TELA_RANKING</span>
+    }
+
+    private final InMemoryUsuarioRepository usuarioRepository;
+    private final InMemoryPublicacaoRepository publicacaoRepository;
+    private final GamificacaoService gamificacaoService;
+    private final PublicacaoService publicacaoService;
+    private final RankingComponent rankingComponent;
+    private final MapaPublicacaoComponent mapaComponent;
+    private final PreferenciasETarefasComponent preferenciasComponent;
+
+<span class="fc" id="L44">    private TelaSistema telaAtual = TelaSistema.TELA_LOGIN;</span>
+    private String usuarioAutenticadoId;
+    private String ultimoToastExibido;
+    private double latitudeSelecionada;
+    private double longitudeSelecionada;
+    private DetalhePublicacaoDto detalheAbertoAtual;
+<span class="fc" id="L50">    private boolean dialogoDenunciaVisivel = false;</span>
+<span class="fc" id="L51">    private final List&lt;String&gt; trilhaAuditoriaNavegacao = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L53">    public PreservaRSSystemController() {</span>
+<span class="fc" id="L54">        this.usuarioRepository = new InMemoryUsuarioRepository();</span>
+<span class="fc" id="L55">        this.publicacaoRepository = new InMemoryPublicacaoRepository();</span>
+<span class="fc" id="L56">        this.gamificacaoService = new GamificacaoService(usuarioRepository);</span>
+<span class="fc" id="L57">        this.publicacaoService = new PublicacaoService(publicacaoRepository);</span>
+<span class="fc" id="L58">        this.rankingComponent = new RankingComponent(usuarioRepository, gamificacaoService);</span>
+<span class="fc" id="L59">        this.mapaComponent = new MapaPublicacaoComponent(</span>
+                publicacaoRepository, usuarioRepository, publicacaoService, gamificacaoService
+        );
+<span class="fc" id="L62">        this.preferenciasComponent = new PreferenciasETarefasComponent();</span>
+<span class="fc" id="L63">        registrarNavegacao(TelaSistema.TELA_LOGIN);</span>
+<span class="fc" id="L64">    }</span>
+
+    private void registrarNavegacao(TelaSistema novaTela) {
+<span class="fc" id="L67">        this.telaAtual = novaTela;</span>
+<span class="fc" id="L68">        this.trilhaAuditoriaNavegacao.add(novaTela.name());</span>
+<span class="fc" id="L69">    }</span>
+
+    /**
+     * Passo de Sistema 1: Usuário realiza login com sua conta Google na LoginActivity
+     * e é redirecionado automaticamente para a HomeActivity.
+     */
+    public void autenticarComGoogle(
+            String userId,
+            String nome,
+            String email,
+            String fotoUrl,
+            long timestampMs
+    ) {
+<span class="pc bpc" id="L82" title="1 of 4 branches missed.">        if (userId == null || userId.trim().isEmpty()) {</span>
+<span class="fc" id="L83">            this.ultimoToastExibido = &quot;Falha no login com Google&quot;;</span>
+<span class="fc" id="L84">            return;</span>
+        }
+<span class="fc" id="L86">        boolean jaExistia = usuarioRepository.existeUsuario(userId);</span>
+<span class="fc" id="L87">        this.usuarioAutenticadoId = userId;</span>
+<span class="fc" id="L88">        int pontosBonus = rankingComponent.registrarAcessoDiario(</span>
+                userId, nome, email, fotoUrl, timestampMs
+        );
+<span class="pc bpc" id="L91" title="1 of 4 branches missed.">        if (!jaExistia &amp;&amp; pontosBonus &gt; 0) {</span>
+<span class="fc" id="L92">            this.ultimoToastExibido = &quot;Bem-vindo ao preservaRS! +5 Pontos iniciais 🌿&quot;;</span>
+<span class="pc bpc" id="L93" title="1 of 2 branches missed.">        } else if (pontosBonus &gt; 0) {</span>
+<span class="fc" id="L94">            this.ultimoToastExibido = &quot;Bônus diário! +5 Pontos por entrar hoje 🌿&quot;;</span>
+        }
+<span class="fc" id="L96">        registrarNavegacao(TelaSistema.TELA_HOME);</span>
+<span class="fc" id="L97">    }</span>
+
+    public boolean isCardBoasVindasVisivelNaHome() {
+<span class="pc bpc" id="L100" title="1 of 4 branches missed.">        return telaAtual == TelaSistema.TELA_HOME &amp;&amp; preferenciasComponent.deveExibirCardBoasVindas();</span>
+    }
+
+    public void clicarBotaoFecharBoasVindas() {
+<span class="fc" id="L104">        preferenciasComponent.confirmarFechamentoBoasVindas();</span>
+<span class="fc" id="L105">    }</span>
+
+    /**
+     * Passo de Sistema 2: Usuário faz toque longo no mapa ou clica em &quot;Nova Planta&quot; (GPS)
+     * na HomeActivity para abrir a NovaPublicacaoActivity nas coordenadas escolhidas.
+     */
+    public void iniciarNovaPublicacaoNoMapa(double latitude, double longitude, boolean permissaoGpsConcedida) {
+<span class="fc bfc" id="L112" title="All 2 branches covered.">        if (!permissaoGpsConcedida) {</span>
+<span class="fc" id="L113">            this.ultimoToastExibido = &quot;Precisamos da sua localização para criar a postagem aqui.&quot;;</span>
+<span class="fc" id="L114">            return;</span>
+        }
+<span class="fc" id="L116">        this.latitudeSelecionada = latitude;</span>
+<span class="fc" id="L117">        this.longitudeSelecionada = longitude;</span>
+<span class="fc" id="L118">        registrarNavegacao(TelaSistema.TELA_NOVA_PUBLICACAO);</span>
+<span class="fc" id="L119">    }</span>
+
+    /**
+     * Passo de Sistema 3: Na NovaPublicacaoActivity, o usuário preenche os dados da planta,
+     * anexa a foto e clica em &quot;Salvar Publicação&quot;, retornando à HomeActivity.
+     */
+    public String submeterNovaPublicacao(
+            String nomePlanta,
+            String usos,
+            String fotoBase64,
+            int larguraFoto,
+            int alturaFoto,
+            long timestampMs
+    ) {
+<span class="fc bfc" id="L133" title="All 2 branches covered.">        if (telaAtual != TelaSistema.TELA_NOVA_PUBLICACAO) {</span>
+<span class="fc" id="L134">            throw new IllegalStateException(&quot;O usuário precisa estar na tela de Nova Publicação&quot;);</span>
+        }
+<span class="pc bpc" id="L136" title="2 of 4 branches missed.">        boolean temFoto = fotoBase64 != null &amp;&amp; !fotoBase64.trim().isEmpty();</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">        if (!PublicacaoService.isFormularioValido(temFoto, nomePlanta)) {</span>
+<span class="fc" id="L138">            this.ultimoToastExibido = &quot;Selecione uma foto e preencha o nome&quot;;</span>
+<span class="fc" id="L139">            return null;</span>
+        }
+
+<span class="fc" id="L142">        String docId = mapaComponent.criarPublicacaoComImagem(</span>
+                nomePlanta,
+                usos,
+                fotoBase64,
+                larguraFoto,
+                alturaFoto,
+                latitudeSelecionada,
+                longitudeSelecionada,
+                usuarioAutenticadoId,
+                timestampMs
+        );
+<span class="fc" id="L153">        this.ultimoToastExibido = &quot;sua publicação está em análise&quot;;</span>
+<span class="fc" id="L154">        registrarNavegacao(TelaSistema.TELA_HOME);</span>
+<span class="fc" id="L155">        return docId;</span>
+    }
+
+    /**
+     * Passo de Sistema 4: Na HomeActivity, o usuário visualiza os pinos do mapa e toca
+     * no balão de informações de um pino para abrir a DetalhePublicacaoActivity.
+     */
+    public List&lt;PinoMapaDto&gt; visualizarPinosNaHome() {
+<span class="fc" id="L163">        return mapaComponent.carregarPinosDoMapa();</span>
+    }
+
+    public DetalhePublicacaoDto selecionarPinoNoMapa(String documentId, long timestampMs) {
+<span class="fc" id="L167">        this.detalheAbertoAtual = mapaComponent.abrirDetalhesPublicacao(</span>
+                documentId, usuarioAutenticadoId, timestampMs
+        );
+<span class="pc bpc" id="L170" title="1 of 2 branches missed.">        if (this.detalheAbertoAtual.getPontosMissaoSocialConcedidos() &gt; 0) {</span>
+<span class="fc" id="L171">            this.ultimoToastExibido = &quot;Missão Social concluída! +50 Pontos&quot;;</span>
+        }
+<span class="fc" id="L173">        registrarNavegacao(TelaSistema.TELA_DETALHE_PUBLICACAO);</span>
+<span class="fc" id="L174">        return this.detalheAbertoAtual;</span>
+    }
+
+    /**
+     * Passo de Sistema 5: Na DetalhePublicacaoActivity, o usuário clica no botão &quot;Útil (X)&quot;
+     * ou realiza uma denúncia da publicação.
+     */
+    public String clicarBotaoReagirUtil(long timestampMs) {
+<span class="pc bpc" id="L182" title="1 of 4 branches missed.">        if (telaAtual != TelaSistema.TELA_DETALHE_PUBLICACAO || detalheAbertoAtual == null) {</span>
+<span class="fc" id="L183">            throw new IllegalStateException(&quot;Nenhuma publicação aberta na tela de detalhes&quot;);</span>
+        }
+<span class="fc" id="L185">        String novoTexto = mapaComponent.reagirComoUtil(detalheAbertoAtual.getDocumentId());</span>
+<span class="fc" id="L186">        this.ultimoToastExibido = &quot;Você achou isso útil!&quot;;</span>
+<span class="fc" id="L187">        this.detalheAbertoAtual = mapaComponent.abrirDetalhesPublicacao(</span>
+<span class="fc" id="L188">                detalheAbertoAtual.getDocumentId(), usuarioAutenticadoId, timestampMs</span>
+        );
+<span class="fc" id="L190">        return novoTexto;</span>
+    }
+
+    public void clicarBotaoDenunciar() {
+<span class="pc bpc" id="L194" title="1 of 4 branches missed.">        if (telaAtual != TelaSistema.TELA_DETALHE_PUBLICACAO || detalheAbertoAtual == null) {</span>
+<span class="fc" id="L195">            throw new IllegalStateException(&quot;Nenhuma publicação aberta na tela de detalhes&quot;);</span>
+        }
+<span class="fc" id="L197">        this.dialogoDenunciaVisivel = true;</span>
+<span class="fc" id="L198">    }</span>
+
+    public void confirmarDialogoDenuncia() {
+<span class="pc bpc" id="L201" title="1 of 4 branches missed.">        if (!dialogoDenunciaVisivel || detalheAbertoAtual == null) {</span>
+<span class="fc" id="L202">            throw new IllegalStateException(&quot;Diálogo de denúncia não está aberto&quot;);</span>
+        }
+<span class="fc" id="L204">        mapaComponent.denunciarPublicacao(detalheAbertoAtual.getDocumentId());</span>
+<span class="fc" id="L205">        this.dialogoDenunciaVisivel = false;</span>
+<span class="fc" id="L206">        this.ultimoToastExibido = &quot;Denúncia enviada! Nossa IA está revisando a postagem.&quot;;</span>
+<span class="fc" id="L207">        registrarNavegacao(TelaSistema.TELA_HOME);</span>
+<span class="fc" id="L208">    }</span>
+
+    /**
+     * Passo de Sistema 6: O usuário clica no botão de Perfil (fabPerfil) na HomeActivity
+     * para abrir a ProfileActivity, agendando o lembrete de 24h e visualizando missões e histórico.
+     */
+    public PainelPerfilDto abrirTelaPerfil(long timestampMs) {
+<span class="fc" id="L215">        preferenciasComponent.agendarLembreteMissao24h();</span>
+<span class="fc" id="L216">        registrarNavegacao(TelaSistema.TELA_PERFIL);</span>
+<span class="fc" id="L217">        return rankingComponent.carregarPainelPerfil(usuarioAutenticadoId, timestampMs);</span>
+    }
+
+    public List&lt;String&gt; obterHistoricoNaTelaPerfil() {
+<span class="fc" id="L221">        return mapaComponent.carregarHistoricoDoUsuario(usuarioAutenticadoId);</span>
+    }
+
+    /**
+     * Passo de Sistema 7: Na ProfileActivity, o usuário clica no card de Ranking para
+     * abrir a RankingActivity e consultar os Top 50 usuários.
+     */
+    public List&lt;ItemRankingDto&gt; abrirTelaRankingGlobal() {
+<span class="fc" id="L229">        registrarNavegacao(TelaSistema.TELA_RANKING);</span>
+<span class="fc" id="L230">        return rankingComponent.carregarListaRankingTop50();</span>
+    }
+
+    public NotificacaoMissaoDto dispararNotificacaoDeMissaoEmBackground() {
+<span class="fc" id="L234">        return preferenciasComponent.executarMissaoWorker();</span>
+    }
+
+    public TelaSistema getTelaAtual() {
+<span class="fc" id="L238">        return telaAtual;</span>
+    }
+
+    public String getUsuarioAutenticadoId() {
+<span class="fc" id="L242">        return usuarioAutenticadoId;</span>
+    }
+
+    public String getUltimoToastExibido() {
+<span class="fc" id="L246">        return ultimoToastExibido;</span>
+    }
+
+    public boolean isDialogoDenunciaVisivel() {
+<span class="fc" id="L250">        return dialogoDenunciaVisivel;</span>
+    }
+
+    public List&lt;String&gt; getTrilhaAuditoriaNavegacao() {
+<span class="fc" id="L254">        return new ArrayList&lt;&gt;(trilhaAuditoriaNavegacao);</span>
+    }
+
+    public InMemoryUsuarioRepository getUsuarioRepository() {
+<span class="nc" id="L258">        return usuarioRepository;</span>
+    }
+
+    public InMemoryPublicacaoRepository getPublicacaoRepository() {
+<span class="nc" id="L262">        return publicacaoRepository;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

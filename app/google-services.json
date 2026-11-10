@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "976905047898",
+    "project_id": "preservars777",
+    "storage_bucket": "preservars777.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:976905047898:android:42e6d7581dcf51971cad63",
+        "android_client_info": {
+          "package_name": "com.example.preservars"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "976905047898-0fc2ach2lgv5t8s40b5s093j4q5qb960.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.preservars",
+            "certificate_hash": "5475b50fe9dfa5b21711757365798bf536ad52e0"
+          }
+        },
+        {
+          "client_id": "976905047898-lsogemtut5ib7f9ltldi4aesrpefq0mn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAx3SUaM616V7TTdz_8FPaK-gKGWlZA4HE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "976905047898-lsogemtut5ib7f9ltldi4aesrpefq0mn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

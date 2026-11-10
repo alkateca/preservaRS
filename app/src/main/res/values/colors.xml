@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Nova Identidade Visual: Natureza Clean -->
+    <color name="bg_offwhite">#F7F5F0</color> <!-- Fundo principal da tela -->
+    <color name="card_white">#FFFFFF</color> <!-- Fundo de painéis e cartões -->
+    <color name="text_primary">#3E2723</color> <!-- Marrom escuro (quase preto) para textos principais -->
+    <color name="text_secondary">#795548</color> <!-- Marrom terra para subtítulos -->
+    <color name="green_nature">#388E3C</color> <!-- Verde principal (Ações, Pontos Positivos) -->
+    <color name="green_light">#E8F5E9</color> <!-- Verde fundo de botão -->
+    <color name="earth_accent">#D84315</color> <!-- Laranja terroso para Ranking e destaques -->
+    <color name="danger_red">#D32F2F</color> <!-- Denúncias e avisos -->
+    <color name="danger_light">#FFEBEE</color>
+    <color name="divider_color">#D7CCC8</color> <!-- Linhas finas de divisão -->
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_offwhite"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:id="@+id/imgPlanta"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:background="@color/divider_color"
+            android:src="@android:drawable/ic_menu_camera"
+            android:scaleType="centerInside"
+            android:layout_marginBottom="24dp"/>
+
+        <EditText
+            android:id="@+id/edtNomePlanta"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:paddingHorizontal="16dp"
+            android:background="@color/card_white"
+            android:hint="Nome da Planta"
+            android:textColorHint="@color/text_secondary"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/edtUsos"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:gravity="top|start"
+            android:padding="16dp"
+            android:background="@color/card_white"
+            android:hint="O que você quer falar sobre ela?"
+            android:textColorHint="@color/text_secondary"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="32dp"/>
+
+        <Button
+            android:id="@+id/btnSalvarPublicacao"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:backgroundTint="@color/green_nature"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:text="Salvar Publicação" />
+    </LinearLayout>
+</ScrollView>

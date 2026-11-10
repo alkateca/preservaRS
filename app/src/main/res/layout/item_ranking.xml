@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="16dp"
+    android:background="@color/card_white"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginBottom="8dp"
+    android:elevation="1dp">
+
+    <TextView
+        android:id="@+id/txtPosicao"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:text="1º"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary" />
+
+    <ImageView
+        android:id="@+id/imgFotoRanking"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginEnd="16dp"
+        android:src="@mipmap/ic_launcher_round" />
+
+    <TextView
+        android:id="@+id/txtNomeRanking"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Nome do Usuário"
+        android:textSize="16sp"
+        android:textColor="@color/text_primary" />
+
+    <TextView
+        android:id="@+id/txtPontosRanking"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="500 pts"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/earth_accent" />
+</LinearLayout>

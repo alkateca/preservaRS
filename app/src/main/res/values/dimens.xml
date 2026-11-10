@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Respiro geral das bordas da tela -->
+    <dimen name="tela_margin_padrao">20dp</dimen>
+
+    <!-- Respiro maior para telas com muito texto -->
+    <dimen name="tela_margin_grande">20dp</dimen>
+
+    <!-- Espaçamento padrão ENTRE um componente e outro (ex: entre o campo de texto e o botão) -->
+    <dimen name="espaco_entre_elementos">16dp</dimen>
+    <dimen name="espaco_pequeno">8dp</dimen>
+</resources>
